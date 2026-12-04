@@ -35,6 +35,8 @@ npm run dev
     python3 scripts/check.py
     python3 scripts/check_staged.py --install
 
-钩子检查暂存快照与提交标题。从主线创建 `feat/deployment-check` 等用途分支，使用带本仓适用范围的 Conventional Commit 标题，提交作者和提交者均使用项目邮箱。
+钩子检查暂存快照与提交标题。使用 `feat/deployment-check` 等用途分支和带本仓适用范围的 Conventional Commit 标题。提交作者和提交者均使用项目邮箱。
+
+产品改动从目标 `release/X.Y.Z` 开发，先向版本分支提交 PR，准备好后再向 `main` 提交版本 PR。仅改文档、测试或 CI 的 PR 可直接进入 `main`，前提是产品代码、依赖和版本均未变化。在 [CHANGELOG.md](CHANGELOG.md) 记录版本改动。
 
 [MIT 许可证](LICENSE)
