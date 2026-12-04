@@ -37,4 +37,6 @@ With Python 3, Node.js and Docker available, run the same checks as CI and insta
 
 The hooks check the staged snapshot and commit title. Use a branch such as `feat/deployment-check`, a Conventional Commit title with this repository’s scope, and the project email for both Git identities.
 
+Base product changes on the target `release/X.Y.Z` branch and open a PR against it. Open a release PR to `main` once ready. Documentation, tests and CI maintenance can go directly to `main` through a PR that leaves product code, dependencies and the version intact. Record release changes in [CHANGELOG.md](CHANGELOG.md).
+
 [MIT license](LICENSE)
