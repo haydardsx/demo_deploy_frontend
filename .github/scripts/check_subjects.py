@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+from release_branch import release_version
 
 
 TYPES = "feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert"
@@ -16,13 +17,12 @@ PLACEHOLDERS = {
 }
 SUBJECT = re.compile(rf"(?:{TYPES})\((?P<scope>[a-z0-9-]+)\)!?: (?P<summary>\S[^\r\n]*)")
 BRANCH = re.compile(rf"(?:{TYPES})/[a-z0-9]+(?:-[a-z0-9]+)*")
-REVIEWED = re.compile(r"reviewed/[0-9a-f]{40}")
 PROJECT_EMAIL = "community@iqu.lol"
 
 
 def check_branch(branch):
     if len(branch) > 64 or not BRANCH.fullmatch(branch):
-        raise ValueError("从 main 创建用途分支，例如 feat/deployment-check。")
+        raise ValueError("使用用途分支，例如 feat/deployment-check。")
 
 
 def check_subject(title):
@@ -48,7 +48,7 @@ def check_pull_request():
     pull = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["pull_request"]
     check_subject(pull["title"])
     branch = pull["head"]["ref"]
-    if not REVIEWED.fullmatch(branch):
+    if pull["base"]["ref"] != "main" or not release_version(branch):
         check_branch(branch)
     base, head = pull["base"]["sha"], pull["head"]["sha"]
     if not all(re.fullmatch(r"[a-f0-9]{40}", revision) for revision in (base, head)):
