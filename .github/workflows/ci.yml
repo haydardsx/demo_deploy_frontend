@@ -1,13 +1,14 @@
 name: Community checks
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'release/**']
     types: [opened, reopened, synchronize, edited, ready_for_review]
   push:
-    branches: [main]
+    branches: [main, 'release/**']
   merge_group:
 permissions:
   contents: read
+  pull-requests: read
 jobs:
   verify:
     name: community-ci
@@ -20,6 +21,11 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Check the release branch and maintenance scope
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/release_branch.py
       - name: Verify pull request commit identities
         if: github.event_name == 'pull_request'
         run: python3 .github/scripts/check_maintainer.py
